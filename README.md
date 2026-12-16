@@ -1,5 +1,7 @@
 # Exercise API
 
+<a href="https://ymove.app/exercise-api"><img src="assets/exercise-api-header.jpg" alt="Your Move Exercise API: real HD exercise videos filmed with trainers and physiotherapists" width="100%"></a>
+
 The [Your Move Exercise API](https://ymove.app/exercise-api) is an exercise database API with **2,005+ exercises and 2,600+ HD videos**, filmed with trainers and physiotherapists. No AI-generated clips, no GIFs. Every exercise ships with an HD video (HLS + MP4), thumbnails, step-by-step instructions and primary and secondary muscle data, across 15 muscle groups and 37 equipment types.
 
 On the same key: workout generation, multi-week training programs and AI posture analysis.
