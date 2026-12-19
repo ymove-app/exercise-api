@@ -2,7 +2,7 @@
 
 <a href="https://ymove.app/exercise-api"><img src="assets/exercise-api-header.jpg" alt="Your Move Exercise API: real HD exercise videos filmed with trainers and physiotherapists" width="100%"></a>
 
-The [Your Move Exercise API](https://ymove.app/exercise-api) is an exercise database API with **2,005+ exercises and 2,600+ HD videos**, filmed with trainers and physiotherapists. No AI-generated clips, no GIFs. Every exercise ships with an HD video (HLS + MP4), thumbnails, step-by-step instructions and primary and secondary muscle data, across 15 muscle groups and 37 equipment types.
+The [Your Move Exercise API](https://ymove.app/exercise-api) is an exercise database API with **2,200+ exercises and 2,600+ HD videos**, filmed with trainers and physiotherapists. No AI-generated clips, no GIFs. Every exercise ships with an HD video (HLS + MP4), thumbnails, step-by-step instructions and primary and secondary muscle data, across 15 muscle groups and 37 equipment types.
 
 On the same key: workout generation, multi-week training programs and AI posture analysis.
 
@@ -39,6 +39,21 @@ const program = await ymove.programs.generate({ goal: 'muscle_building', daysPer
 
 Repo: [ymove-app/exercise-api-sdk](https://github.com/ymove-app/exercise-api-sdk) | npm: [ymove-exercise-api](https://www.npmjs.com/package/ymove-exercise-api)
 
+### Python
+
+```python
+import json, os, urllib.request
+
+req = urllib.request.Request(
+    "https://exercise-api.ymove.app/api/v2/exercises?search=squat&pageSize=5",
+    headers={"X-API-Key": os.environ["YMOVE_API_KEY"]},
+)
+for ex in json.load(urllib.request.urlopen(req))["data"]:
+    print(ex["title"], ex["muscleGroup"], ex["equipment"])
+```
+
+More runnable scripts (curl, Node, Python) in [`examples/`](examples).
+
 ### 3. MCP server (Claude, Cursor and other AI tools)
 
 Hosted, no install:
@@ -56,6 +71,19 @@ claude mcp add ymove -e YMOVE_API_KEY=your_api_key -- npx ymove-exercise-mcp
 Tools: `search_exercises`, `get_exercise`, `generate_workout`, `generate_program`, `list_muscle_groups`, `list_exercise_types`.
 
 Repo with Cursor and Claude Desktop config: [ymove-app/exercise-api-mcp](https://github.com/ymove-app/exercise-api-mcp) | npm: [ymove-exercise-mcp](https://www.npmjs.com/package/ymove-exercise-mcp)
+
+## ExerciseDB alternative
+
+Moving off ExerciseDB? The data model is familiar (exercises with a target muscle, equipment, instructions and media), so most apps switch by changing the base URL and field names. The difference is the media: every exercise here is a filmed HD video (MP4 and HLS) of a real trainer in one white studio, not a 180x180 GIF, and the license covers commercial apps on every paid plan.
+
+| | Your Move Exercise API | ExerciseDB V1 (GitHub) |
+|---|---|---|
+| Media | Filmed HD video, MP4 + HLS | Animated GIFs |
+| Catalog | 2,200+ exercises, 2,600+ videos | 1,500 exercises |
+| Workouts and programs | On the same key | Not included |
+| Commercial use | All paid plans | Check the license |
+
+Full field-by-field mapping: [Your Move vs ExerciseDB](https://ymove.app/exercise-api/compare). Every exercise API we know of, compared on media, price, link expiry and self-hosting: [Best exercise APIs](https://ymove.app/exercise-api/top-exercise-apis).
 
 ## Endpoints
 
@@ -101,4 +129,5 @@ Built on the SDK: [workout generator](https://github.com/ymove-app/ymove-workout
 - Pricing: [ymove.app/exercise-api/pricing](https://ymove.app/exercise-api/pricing)
 - Claude Code Skill: [ymove.app/exercise-api/skill](https://ymove.app/exercise-api/skill)
 - Compared with ExerciseDB: [ymove.app/exercise-api/compare](https://ymove.app/exercise-api/compare)
+- Best exercise APIs compared: [ymove.app/exercise-api/top-exercise-apis](https://ymove.app/exercise-api/top-exercise-apis)
 - Contact: contact@ymove.app
